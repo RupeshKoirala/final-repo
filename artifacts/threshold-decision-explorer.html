@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artifact 5: Where Do You Set the Threshold? — Rupesh Koirala</title>
+  <meta name="description" content="Artifact 5 of Rupesh Koirala's AI/ML professional portfolio: an interactive explorer showing why a classification threshold is a policy decision, not a modeling one." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .tx-panel { background: var(--card); border: 1px solid var(--line-gray); border-radius: var(--radius); padding: 22px 22px 26px; }
+    .tx-controls { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: flex-end; margin-bottom: 22px; }
+    .tx-field { flex: 1 1 220px; }
+    .tx-field label { display: block; font-family: "DM Mono", monospace; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--route-dark); margin-bottom: 6px; }
+    .tx-field input[type=range] { width: 100%; accent-color: var(--route); }
+    .tx-val { font-family: "DM Mono", monospace; font-size: .95rem; color: var(--ink); }
+    .tx-matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 4px 0 20px; }
+    .tx-cell { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--line-gray); }
+    .tx-cell .n { font-family: "Outfit", sans-serif; font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+    .tx-cell .k { font-family: "DM Mono", monospace; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; }
+    .tx-tn { background: #eef4fb; } .tx-tn .n, .tx-tn .k { color: #0b4c8f; }
+    .tx-tp { background: #e8f5ee; } .tx-tp .n, .tx-tp .k { color: #14663f; }
+    .tx-fp { background: #fdf3e3; } .tx-fp .n, .tx-fp .k { color: #8a5a08; }
+    .tx-fn { background: #fbeaec; } .tx-fn .n, .tx-fn .k { color: #9c1226; }
+    .tx-cell .d { font-size: .82rem; color: var(--ink-soft); margin-top: 4px; line-height: 1.4; }
+    .tx-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .tx-metrics div { flex: 1 1 120px; border: 1px solid var(--line-gray); border-radius: 10px; padding: 10px 13px; background: #fbfcfd; }
+    .tx-metrics span.k { display: block; font-family: "DM Mono", monospace; font-size: .66rem; letter-spacing: .09em; text-transform: uppercase; color: var(--route-dark); }
+    .tx-metrics span.v { font-family: "Outfit", sans-serif; font-size: 1.25rem; font-weight: 600; }
+    .tx-read { border-left: 4px solid var(--stop); padding: 10px 0 10px 16px; font-size: .97rem; color: var(--ink-soft); }
+    .tx-read strong { color: var(--ink); }
+    .tx-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tx-presets button { font-family: "Work Sans", sans-serif; font-size: .85rem; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line-gray); background: #fff; color: var(--ink); cursor: pointer; }
+    .tx-presets button:hover { border-color: var(--route); color: var(--route); }
+    @media (max-width: 560px) { .tx-matrix { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="../index.html"><span class="roundel" aria-hidden="true"></span>Rupesh Koirala</a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#value">Value Proposition</a>
+        <a href="../index.html#artifacts" aria-current="page">Artifacts</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">
+    <span class="mono"><a href="../index.html#artifacts">Artifacts</a> / Artifact 05</span>
+  </div>
+
+  <!-- ================= TITLE ================= -->
+  <section class="artifact-hero">
+    <h1>Where Do You Set the Threshold?<br />An Interactive Study in Model Validation</h1>
+    <div class="meta-row">
+      <span><strong>Artifact 05</strong></span>
+      <span>AIML-500 · Model Validation &amp; Verification</span>
+      <span>Indiana Wesleyan University</span>
+      <span>August 2026</span>
+    </div>
+  </section>
+
+  <!-- The deliverable itself -->
+  <figure class="figure">
+    <div class="tx-panel">
+      <div class="tx-presets">
+        <button type="button" data-t="0.456">High-specificity point</button>
+        <button type="button" data-t="0.350">High-sensitivity point</button>
+        <button type="button" data-t="0.50">Naive 0.50 default</button>
+      </div>
+
+      <div class="tx-controls">
+        <div class="tx-field">
+          <label for="thr">Decision threshold — <span class="tx-val" id="thrv">0.50</span></label>
+          <input type="range" id="thr" min="0.02" max="0.98" step="0.01" value="0.50" />
+        </div>
+        <div class="tx-field">
+          <label for="prev">Disease prevalence — <span class="tx-val" id="prevv">7.8%</span></label>
+          <input type="range" id="prev" min="1" max="40" step="0.1" value="7.8" />
+        </div>
+      </div>
+
+      <div class="tx-matrix">
+        <div class="tx-cell tx-tp"><span class="k">True positives</span><div class="n" id="tp">0</div><div class="d">Disease present, correctly referred.</div></div>
+        <div class="tx-cell tx-fp"><span class="k">False positives</span><div class="n" id="fp">0</div><div class="d">Healthy, referred anyway. Costly and stressful, but recoverable.</div></div>
+        <div class="tx-cell tx-fn"><span class="k">False negatives</span><div class="n" id="fn">0</div><div class="d">Disease present, missed. In screening, this is the one that blinds someone.</div></div>
+        <div class="tx-cell tx-tn"><span class="k">True negatives</span><div class="n" id="tn">0</div><div class="d">Healthy, correctly cleared.</div></div>
+      </div>
+
+      <div class="tx-metrics">
+        <div><span class="k">Accuracy</span><span class="v" id="acc">—</span></div>
+        <div><span class="k">Sensitivity (recall)</span><span class="v" id="sens">—</span></div>
+        <div><span class="k">Specificity</span><span class="v" id="spec">—</span></div>
+        <div><span class="k">Precision (PPV)</span><span class="v" id="prec">—</span></div>
+        <div><span class="k">F1 score</span><span class="v" id="f1">—</span></div>
+      </div>
+
+      <p class="tx-read" id="read"></p>
+    </div>
+    <figcaption>
+      Simulation of 10,000 screened patients through a classifier with an AUC near 0.99, modelled on
+      the operating points published by Gulshan et al. (2016). Move the threshold and watch which
+      kind of error you are choosing to make.
+    </figcaption>
+  </figure>
+
+  <main class="route-wrap">
+    <div class="route">
+
+      <!-- ================= INTRODUCTION ================= -->
+      <section class="stop" aria-labelledby="intro-h">
+        <span class="mono">Introduction</span>
+        <h2 id="intro-h">Introduction</h2>
+        <div class="card">
+          <p>
+            My earlier artifacts show me researching AI, building with it, explaining it, and
+            reasoning about the data that feeds it. This one shows the part that decides whether
+            any of that survives contact with the real world: <strong>how you judge whether a
+            model is good enough to deploy, and who gets to decide what "good enough" means.</strong>
+          </p>
+          <p>
+            The interactive panel above is the deliverable. It simulates a diabetic retinopathy
+            screening classifier and lets you move the decision threshold yourself. The model never
+            changes — the same trained system, the same predicted scores. Only the cut-off moves.
+            Watch how completely the behaviour of the system changes anyway, and notice that
+            accuracy barely flinches while the number of missed cases triples.
+          </p>
+          <p style="margin-bottom:0">
+            That gap is the whole point. It is also the reason I stopped thinking of threshold
+            selection as a modelling task.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= DESCRIPTION ================= -->
+      <section class="stop" aria-labelledby="desc-h">
+        <span class="mono">Description</span>
+        <h2 id="desc-h">Description</h2>
+        <div class="card">
+          <p>
+            The artifact is a self-contained browser tool that renders a live confusion matrix and
+            five performance metrics across a simulated cohort of 10,000 screened patients. Two
+            controls drive it: the decision threshold, and the prevalence of the condition in the
+            screened population.
+          </p>
+          <p>
+            The underlying score distributions are calibrated so that the model's behaviour at the
+            preset operating points reproduces the published sensitivity and specificity figures
+            from the Gulshan et al. (2016) diabetic retinopathy study — roughly 90% sensitivity at
+            98% specificity at the high-specificity point, and roughly 97% sensitivity at 93%
+            specificity at the high-sensitivity point.
+          </p>
+          <p style="margin-bottom:0">
+            The prevalence control exists because of something the metrics conceal. Precision is
+            not a property of a model. Deploy the identical classifier in a low-prevalence
+            population and precision collapses, because the pool of healthy people generating
+            false positives grows relative to the shrinking pool of true cases. Drag the
+            prevalence slider down and watch it happen.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= OBJECTIVE ================= -->
+      <section class="stop" aria-labelledby="obj-h">
+        <span class="mono">Objective</span>
+        <h2 id="obj-h">Objective</h2>
+        <div class="card">
+          <ul>
+            <li>Make the precision–recall trade-off something a viewer feels by manipulating it, rather than something they read about.</li>
+            <li>Demonstrate concretely why accuracy is the wrong headline metric under class imbalance — at 7.8% prevalence, predicting "no disease" for everyone scores 92%.</li>
+            <li>Show that threshold placement encodes an ethical judgment about which error is worse, and therefore belongs to the organization deploying the system rather than to the engineer training it.</li>
+            <li>Show that precision depends on deployment population, not just on model quality — a validated model can degrade the moment it moves to a new site.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= PROCESS ================= -->
+      <section class="stop" aria-labelledby="proc-h">
+        <span class="mono">Process</span>
+        <h2 id="proc-h">Process</h2>
+        <div class="card">
+          <h3>Choosing the case</h3>
+          <p>
+            I wanted a real system with published numbers, not a toy example. I chose the Google
+            Health diabetic retinopathy model because it is documented twice: Gulshan et al. (2016)
+            reports the validation study, and Beede et al. (2020) reports what happened when the
+            same system was deployed across eleven clinics in Thailand. Very few AI systems have
+            both halves published.
+          </p>
+
+          <h3>Building the simulation</h3>
+          <p>
+            Rather than hardcoding metric values, I modelled two overlapping score distributions —
+            one for diseased cases, one for healthy — and tuned their separation until the
+            simulated operating points matched the published sensitivity and specificity pairs.
+            Every number in the panel is then computed from the cohort at the current threshold, so
+            the relationships between metrics stay internally consistent no matter where the
+            sliders sit. Faking the numbers would have broken the moment someone moved a control.
+          </p>
+
+          <h3>What the deployment study changed</h3>
+          <p>
+            The Thailand field study is why this artifact exists in its current form. The model had
+            validated at ophthalmologist-level accuracy, and its weights never degraded. What
+            failed was the image-quality gate, inherited directly from the training-time definition
+            of a gradable image. Nurses captured photographs in rooms that could not be darkened,
+            the gate rejected a substantial share of real captures, and patients queued while
+            nothing about the model was technically wrong.
+          </p>
+          <p style="margin-bottom:0">
+            That distinction — validation asks whether the model is right, verification asks
+            whether the system works where it actually lives — reorganized how I think about
+            shipping models, and it is the thread running through the value proposition below.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= TOOLS AND TECHNOLOGIES USED ================= -->
+      <section class="stop" aria-labelledby="tools-h">
+        <span class="mono">Tools and Technologies Used</span>
+        <h2 id="tools-h">Tools and Technologies Used</h2>
+        <div class="card">
+          <ul>
+            <li><strong>Vanilla JavaScript</strong> — cohort simulation and live metric computation, no framework or build step</li>
+            <li><strong>HTML &amp; CSS</strong> — hand-authored interface using this portfolio's shared design tokens</li>
+            <li><strong>Classification metrics</strong> — confusion matrix, sensitivity, specificity, precision, F1, and the effect of base rate on positive predictive value</li>
+            <li><strong>Peer-reviewed sources</strong> — Gulshan et al. (2016) for the validation figures; Beede et al. (2020) for the deployment findings</li>
+            <li><strong>Claude (Anthropic)</strong> — used to locate a case study with both a validation paper and a published field evaluation, and to verify the reported figures against the source abstracts. The analysis, the argument, and the design of this tool are my own.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= VALUE PROPOSITION ================= -->
+      <section class="stop" aria-labelledby="vp-h">
+        <span class="mono">Value Proposition</span>
+        <h2 id="vp-h">Value Proposition</h2>
+        <div class="card">
+          <h3>Unique Value</h3>
+          <p>
+            Most portfolio work in this space demonstrates that someone can build a model. This
+            artifact demonstrates something rarer and, in a regulated industry, more valuable: the
+            judgment to interrogate one. It shows that I can read published performance figures
+            critically, identify which metric is being used to flatter a result, and recognize that
+            the most consequential number in a deployed classifier is often a threshold that
+            nobody documented as a decision at all.
+          </p>
+          <h3>Relevance</h3>
+          <p style="margin-bottom:0">
+            I work on financial systems, where the same structure appears constantly — fraud
+            detection, credit risk, anti-money-laundering alerts. In every one of them a threshold
+            silently allocates harm between two groups, and in every one of them the deployment
+            population differs from the validation population. An engineer who asks "what happens
+            to precision when we roll this out to a different market?" and "who signed off on this
+            cut-off, and did they know what they were choosing?" prevents a category of failure
+            that model accuracy alone will never reveal. That is the competency this artifact is
+            evidence of.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= REFERENCES ================= -->
+      <section class="stop terminus" aria-labelledby="refs-h">
+        <span class="mono">References</span>
+        <h2 id="refs-h">References</h2>
+        <div class="card refs">
+          <p>Beede, E., Baylor, E., Hersch, F., Iurchenko, A., Wilcox, L., Ruamviboonsuk, P., &amp; Vardoulakis, L. M. (2020). A human-centered evaluation of a deep learning system deployed in clinics for the detection of diabetic retinopathy. <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems,</em> 1–12. https://doi.org/10.1145/3313831.3376718</p>
+          <p>Gulshan, V., Peng, L., Coram, M., Stumpe, M. C., Wu, D., Narayanaswamy, A., Venugopalan, S., Widner, K., Madams, T., Cuadros, J., Kim, R., Raman, R., Nelson, P. C., Mega, J. L., &amp; Webster, D. R. (2016). Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs. <em>JAMA, 316</em>(22), 2402–2410. https://doi.org/10.1001/jama.2016.17216</p>
+          <p style="margin-bottom:0">Saito, T., &amp; Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <em>PLOS ONE, 10</em>(3), e0118432. https://doi.org/10.1371/journal.pone.0118432</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 Rupesh Koirala · AIML Professional Portfolio</span>
+      <span><a href="../index.html#artifacts">← Back to all artifacts</a></span>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var N = 10000;
+  var thr = document.getElementById('thr');
+  var prev = document.getElementById('prev');
+
+  function erf(x) {
+    var s = x < 0 ? -1 : 1; x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return s * y;
+  }
+  function tail(x, mu, sd) { return 0.5 * (1 - erf((x - mu) / (sd * Math.SQRT2))); }
+
+  var MU_POS = 0.6636, SD_POS = 0.16, MU_NEG = 0.0698, SD_NEG = 0.1860;
+
+  function fmt(v) { return (v * 100).toFixed(1) + '%'; }
+
+  function render() {
+    var t = parseFloat(thr.value);
+    var p = parseFloat(prev.value) / 100;
+    document.getElementById('thrv').textContent = t.toFixed(2);
+    document.getElementById('prevv').textContent = (p * 100).toFixed(1) + '%';
+
+    var pos = N * p, neg = N - pos;
+    var sens = tail(t, MU_POS, SD_POS);
+    var fpr = tail(t, MU_NEG, SD_NEG);
+
+    var tp = Math.round(pos * sens), fn = Math.round(pos - pos * sens);
+    var fp = Math.round(neg * fpr), tn = Math.round(neg - neg * fpr);
+
+    document.getElementById('tp').textContent = tp.toLocaleString();
+    document.getElementById('fn').textContent = fn.toLocaleString();
+    document.getElementById('fp').textContent = fp.toLocaleString();
+    document.getElementById('tn').textContent = tn.toLocaleString();
+
+    var acc = (tp + tn) / N;
+    var spec = tn / (tn + fp || 1);
+    var prec = tp / (tp + fp || 1);
+    var rec = tp / (tp + fn || 1);
+    var f1 = (prec + rec) ? 2 * prec * rec / (prec + rec) : 0;
+
+    document.getElementById('acc').textContent = fmt(acc);
+    document.getElementById('sens').textContent = fmt(rec);
+    document.getElementById('spec').textContent = fmt(spec);
+    document.getElementById('prec').textContent = fmt(prec);
+    document.getElementById('f1').textContent = f1.toFixed(3);
+
+    var lazy = (1 - p);
+    var msg = '';
+    if (fn > 0) {
+      msg += '<strong>' + fn.toLocaleString() + '</strong> patient' + (fn === 1 ? '' : 's') +
+             ' with sight-threatening disease walk out cleared. ';
+    } else {
+      msg += 'No cases are missed at this threshold, ';
+    }
+    msg += '<strong>' + fp.toLocaleString() + '</strong> healthy patient' + (fp === 1 ? ' is' : 's are') +
+           ' referred unnecessarily. Meanwhile a model that simply predicted “no disease” for everyone would score <strong>' +
+           fmt(lazy) + '</strong> accuracy — which is why accuracy is the wrong number to lead with here.';
+    if (prec < 0.35 && tp > 0) {
+      msg += ' Note that precision has fallen to ' + fmt(prec) + ': at this prevalence, most positive flags are wrong even though the model has not changed.';
+    }
+    document.getElementById('read').innerHTML = msg;
+  }
+
+  thr.addEventListener('input', render);
+  prev.addEventListener('input', render);
+  Array.prototype.forEach.call(document.querySelectorAll('.tx-presets button'), function (b) {
+    b.addEventListener('click', function () { thr.value = b.getAttribute('data-t'); render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artifact 3: Explaining Neural Networks — Rupesh Koirala</title>
+  <meta name="description" content="Artifact 3 of Rupesh Koirala's AI/ML professional portfolio: a mechanically accurate, plain-language explanation of how neural networks learn, built with communication-for-learning principles and an original transit-line diagram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="../index.html"><span class="roundel" aria-hidden="true"></span>Rupesh Koirala</a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#value">Value Proposition</a>
+        <a href="../index.html#artifacts" aria-current="page">Artifacts</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">
+    <span class="mono"><a href="../index.html#artifacts">Artifacts</a> / Artifact 03</span>
+  </div>
+
+  <!-- ================= TITLE ================= -->
+  <section class="artifact-hero">
+    <h1>Explaining Neural Networks<br />to a Non-Technical Audience</h1>
+    <div class="meta-row">
+      <span><strong>Artifact 03</strong></span>
+      <span>AIML Program · Workshop 3</span>
+      <span>Indiana Wesleyan University</span>
+      <span>July 2026</span>
+    </div>
+  </section>
+
+  <!-- The deliverable itself: the explanation diagram -->
+  <figure class="figure">
+    <div class="frame svg-frame">
+      <svg viewBox="0 0 1000 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgTitle dgDesc">
+        <title id="dgTitle">Signal flow through a neural network drawn as a transit line</title>
+        <desc id="dgDesc">A blue forward line runs left to right from Input through three hidden layers to Output and Loss. A red return line runs right to left beneath it, carrying weight corrections back to each layer — backpropagation. Amber diamonds between the layers mark activation functions.</desc>
+
+        <!-- forward line -->
+        <path d="M 80 150 H 930" stroke="#0f62b7" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <!-- drop from loss down to the return line -->
+        <path d="M 930 150 V 300" stroke="#d7263d" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <!-- return line -->
+        <path d="M 930 300 H 80" stroke="#d7263d" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M 80 300 V 176" stroke="#d7263d" stroke-width="9" stroke-linecap="round" fill="none"/>
+
+        <!-- correction ticks up to each layer -->
+        <g stroke="#d7263d" stroke-width="3" stroke-dasharray="7 7" opacity=".7">
+          <path d="M 260 300 V 178"/><path d="M 440 300 V 178"/><path d="M 620 300 V 178"/>
+        </g>
+
+        <!-- activation gates -->
+        <g fill="#e8a33d" stroke="#17212c" stroke-width="2.5">
+          <rect x="343" y="136" width="27" height="27" transform="rotate(45 356.5 149.5)"/>
+          <rect x="523" y="136" width="27" height="27" transform="rotate(45 536.5 149.5)"/>
+          <rect x="703" y="136" width="27" height="27" transform="rotate(45 716.5 149.5)"/>
+        </g>
+
+        <!-- stations -->
+        <g fill="#ffffff" stroke="#17212c" stroke-width="6">
+          <circle cx="80" cy="150" r="16"/><circle cx="260" cy="150" r="16"/>
+          <circle cx="440" cy="150" r="16"/><circle cx="620" cy="150" r="16"/>
+          <circle cx="800" cy="150" r="16"/>
+        </g>
+        <circle cx="930" cy="150" r="16" fill="#d7263d" stroke="#17212c" stroke-width="6"/>
+
+        <!-- station labels -->
+        <g font-family="'DM Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.6" fill="#17212c" text-anchor="middle">
+          <text x="80" y="112">INPUT</text>
+          <text x="260" y="112">LAYER 01</text>
+          <text x="440" y="112">LAYER 02</text>
+          <text x="620" y="112">LAYER 03</text>
+          <text x="800" y="112">OUTPUT</text>
+          <text x="930" y="112" fill="#d7263d">LOSS</text>
+        </g>
+        <g font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing=".6" fill="#4a5766" text-anchor="middle">
+          <text x="80" y="90">raw data</text>
+          <text x="260" y="90">rough features</text>
+          <text x="440" y="90">combinations</text>
+          <text x="620" y="90">subtle patterns</text>
+          <text x="800" y="90">prediction</text>
+          <text x="930" y="90" fill="#d7263d">how far off</text>
+        </g>
+
+        <text x="356" y="202" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing=".6" fill="#4a5766" text-anchor="middle">activation gate</text>
+
+        <text x="505" y="346" font-family="'DM Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.5" fill="#d7263d" text-anchor="middle">BACKPROPAGATION — CORRECTION RUNS THE OTHER WAY</text>
+        <text x="505" y="369" font-family="'DM Mono', ui-monospace, monospace" font-size="11" letter-spacing=".6" fill="#4a5766" text-anchor="middle">every slider that contributed to the gap gets nudged toward closing it</text>
+
+        <!-- moving signals -->
+        <circle class="pulse-fwd" cx="80" cy="150" r="7" fill="#17212c"/>
+        <circle class="pulse-back" cx="930" cy="300" r="7" fill="#17212c"/>
+      </svg>
+    </div>
+    <ul class="svg-legend">
+      <li><i style="background:#0f62b7"></i>Forward pass</li>
+      <li><i style="background:#d7263d"></i>Correction</li>
+      <li><i style="background:#e8a33d"></i>Activation gate</li>
+    </ul>
+    <figcaption>
+      Figure 1. The network drawn as a transit line. Prediction travels outbound from Input to
+      Output; the loss is measured at the end of the line, and correction rides the return track
+      back to every layer it passed through. On a narrow screen, scroll the diagram sideways.
+    </figcaption>
+  </figure>
+
+  <main class="route-wrap">
+    <div class="route">
+
+      <!-- ================= INTRODUCTION ================= -->
+      <section class="stop" aria-labelledby="intro-h">
+        <span class="mono">Introduction</span>
+        <h2 id="intro-h">Introduction</h2>
+        <div class="card">
+          <p>
+            Einstein is credited with saying that if you can't explain something simply, you
+            don't understand it well enough. The standard beginner explanation of a neural
+            network — "it learns from examples and corrects its mistakes" — passes as simple but
+            fails the second half of that test. It describes the system from the outside without
+            ever opening it up, which leaves the listener unable to reason about why it might
+            fail or what data quality has to do with anything.
+          </p>
+          <p>
+            My first artifact showed how I communicate AI's <em>history</em>; my second showed me
+            <em>building</em> with AI. This third one is the translation layer between them: an
+            explanation a non-technical colleague can follow and then repeat to someone else, in
+            which every element of the analogy corresponds to a real component of the model. It
+            was developed for the Workshop 3 discussion on communicating for learning and
+            expanded here for the portfolio.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= DESCRIPTION ================= -->
+      <section class="stop" aria-labelledby="desc-h">
+        <span class="mono">Description</span>
+        <h2 id="desc-h">Description</h2>
+        <div class="card">
+          <h3>A mixing board that tunes itself</h3>
+          <p>
+            Picture a sound engineer at a mixing board. A raw track comes in on one side, and in
+            front of the engineer are rows of sliders — one for the bass, one for the vocals, one
+            for the reverb on the snare. He pushes some up, pulls others down, listens, compares
+            it to the sound he's after, and adjusts again. Do that enough times and the mix comes
+            out right.
+          </p>
+          <p>
+            <strong>A neural network is a mixing board with millions of sliders that moves them
+            on its own.</strong>
+          </p>
+
+          <h3>How the pieces line up</h3>
+          <ul class="mapping">
+            <li>
+              <span class="term">Sliders → weights</span>
+              Each one decides how much a given piece of input matters.
+            </li>
+            <li>
+              <span class="term">Stacked boards → layers</span>
+              What comes out of one feeds into the next. Early boards pick up rough features;
+              later ones catch the subtler stuff.
+            </li>
+            <li>
+              <span class="term">Channel gates → activation functions</span>
+              A signal has to be strong enough to get through. Without these gates the whole
+              stack flattens into a single board, and the network could only ever draw straight
+              lines through its data.
+            </li>
+            <li>
+              <span class="term">The gap → loss</span>
+              After each attempt, the network measures how far off it was.
+            </li>
+            <li>
+              <span class="term">The fix runs backward → backpropagation</span>
+              It works out which sliders contributed most to that gap and nudges each one
+              slightly in the direction that would have closed it. Run that loop a few thousand
+              times and the board has tuned itself well enough to handle inputs it has never
+              encountered.
+            </li>
+          </ul>
+
+          <div class="caveat">
+            <span class="mono">Where the analogy breaks</span>
+            <p>
+              A human engineer knows what each slider does. A neural network builds its own
+              internal categories and nobody labeled them — which is a large part of why we often
+              can't say why a model landed on a particular answer. That gets uncomfortable fast
+              once these systems are making decisions that affect people. I ended the explanation
+              here on purpose rather than on the capability.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= OBJECTIVE ================= -->
+      <section class="stop" aria-labelledby="obj-h">
+        <span class="mono">Objective</span>
+        <h2 id="obj-h">Objective</h2>
+        <div class="card">
+          <p>
+            Produce an explanation of how a neural network learns that a non-technical
+            stakeholder can follow, repeat, and act on — using evidence-based
+            communication-for-learning principles rather than simplification alone.
+          </p>
+          <p>
+            The constraint I set before writing anything: <strong>one metaphor, and every part of
+            it has to map to a real component</strong> — weights, layers, activation, loss,
+            backpropagation. No hand-waving, and no second analogy brought in to paper over the
+            parts the first one couldn't carry.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= PROCESS ================= -->
+      <section class="stop" aria-labelledby="process-h">
+        <span class="mono">Process</span>
+        <h2 id="process-h">Process</h2>
+        <div class="card">
+          <p>
+            <strong>Diagnosing the gap.</strong> I started by looking at how the concept is
+            usually introduced. Common explanations stop at pattern recognition and correction,
+            which tells a listener what the system does but leaves them with no model of how it
+            does it — and therefore no way to anticipate its failure modes.
+          </p>
+          <p>
+            <strong>Choosing one metaphor and committing to it.</strong> I chose a mixing board
+            because it already contains the two ideas that matter most: many small adjustable
+            quantities, and an iterative compare-and-adjust loop against a target. I deliberately
+            used a single metaphor rather than stacking several. Every switch forces the reader to
+            rebuild their mental picture from scratch, and that switching cost is exactly the
+            overload chunking is meant to prevent (Mayer, 2021).
+          </p>
+          <p>
+            <strong>Structuring with progressive disclosure.</strong> One familiar image first,
+            then the machinery mapped onto it one stop at a time, so nobody has to hold a new
+            concept and new vocabulary at the same moment. Technical terms are introduced only
+            after the thing they name has already been described in plain words.
+          </p>
+          <p>
+            <strong>Letting the diagram carry what prose handles worst.</strong> Text is linear,
+            which makes it a poor instrument for explaining that correction travels in the
+            opposite direction from prediction. Drawing the network as a transit line with an
+            outbound and a return track makes that reversal visible at a glance — and keeps the
+            artifact inside the visual system used across this portfolio.
+          </p>
+          <p>
+            <strong>Ending on the limitation.</strong> A leader who oversells a tool spends the
+            following year absorbing the fallout. Naming what a system cannot do is generally what
+            earns trust in the claims about what it can (Kotter, 2012), so the interpretability
+            problem closes the piece rather than being left out of it.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= TOOLS AND TECHNOLOGIES USED ================= -->
+      <section class="stop" aria-labelledby="tools-h">
+        <span class="mono">Tools and Technologies Used</span>
+        <h2 id="tools-h">Tools and Technologies Used</h2>
+        <div class="card">
+          <ul>
+            <li><strong>Claude</strong> — used to develop and stress-test the mixing-board analogy and help structure the explanation; I chose the framing, selected the communication tactics, and edited the final text</li>
+            <li><strong>Communication-for-learning frameworks</strong> — progressive disclosure, chunking, and single-metaphor discipline applied deliberately rather than by instinct</li>
+            <li><strong>HTML, CSS, and inline SVG</strong> — the diagram is hand-coded vector, not an exported image, so it stays sharp at any size and remains readable to screen readers</li>
+            <li><strong>Git, GitHub, and Vercel</strong> — version control and static deployment</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= VALUE PROPOSITION ================= -->
+      <section class="stop" aria-labelledby="vp-h">
+        <span class="mono">Value Proposition</span>
+        <h2 id="vp-h">Value Proposition</h2>
+        <div class="card">
+          <h3>Unique Value</h3>
+          <p>
+            Most plain-language explanations of neural networks buy accessibility by giving up
+            accuracy — they describe learning as a black box that somehow improves. This one keeps
+            the mechanism intact. A reader finishes it able to name weights, layers, activation,
+            loss, and backpropagation, and able to say what each one does, without having seen a
+            single equation.
+          </p>
+          <h3>Relevance</h3>
+          <p>
+            AI adoption stalls at the explanation layer far more often than the technical one.
+            Resistance rarely announces itself as resistance; it shows up as slow uptake, quiet
+            workarounds, and a pilot that never scales. For an engineering leader introducing
+            AI/ML into an organization, translating the system for the people who have to work
+            alongside it — and being straight about its limits — is the job, not a soft skill
+            attached to it.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= REFERENCES ================= -->
+      <section class="stop terminus" aria-labelledby="refs-h">
+        <span class="mono">References</span>
+        <h2 id="refs-h">References</h2>
+        <div class="card refs">
+          <p>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep learning.</em> MIT Press.</p>
+          <p>Kotter, J. P. (2012). <em>Leading change.</em> Harvard Business Review Press.</p>
+          <p>Mayer, R. E. (2021). <em>Multimedia learning</em> (3rd ed.). Cambridge University Press.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 Rupesh Koirala · AIML Professional Portfolio</span>
+      <span><a href="../index.html#artifacts">← Back to all artifacts</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* ==========================================================
+   Rupesh Koirala — AIML Professional Portfolio
+   Design language: transit-map (echoes Artifact 1's fonts &
+   visual metaphor). Outfit = display, Work Sans = body,
+   DM Mono = wayfinding labels.
+   ========================================================== */
+
+:root {
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --ink: #17212c;
+  --ink-soft: #4a5766;
+  --route: #0f62b7;        /* main line */
+  --route-dark: #0b4c8f;
+  --stop: #d7263d;         /* station marker */
+  --line-gray: #d9e0e8;
+  --chip: #eaf1f9;
+  --radius: 14px;
+  --maxw: 860px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Work Sans", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: "Outfit", sans-serif; line-height: 1.15; margin: 0 0 .4em; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 600; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+
+p { margin: 0 0 1em; }
+a { color: var(--route); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--route);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.mono {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--route-dark);
+}
+
+/* ---------- header / nav ---------- */
+.site-header {
+  background: var(--card);
+  border-bottom: 3px solid var(--route);
+}
+.nav {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand .roundel {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 5px solid var(--stop);
+  display: inline-block;
+  position: relative;
+}
+.brand .roundel::after {
+  content: "";
+  position: absolute;
+  left: -9px; right: -9px;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  background: var(--route);
+  border-radius: 3px;
+}
+.nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.nav-links a {
+  font-family: "DM Mono", monospace;
+  font-size: .8rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--route); }
+
+/* ---------- hero ---------- */
+.hero {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 64px 24px 40px;
+}
+.hero .kicker { margin-bottom: 14px; display: block; }
+.hero .sub {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 42em;
+}
+
+/* ---------- the route line (signature) ---------- */
+.route-wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px 72px;
+}
+.route {
+  position: relative;
+  padding-left: 44px;
+}
+.route::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  bottom: 8px;
+  width: 8px;
+  border-radius: 4px;
+  background: var(--route);
+}
+.stop {
+  position: relative;
+  margin-bottom: 44px;
+}
+.stop:last-child { margin-bottom: 0; }
+.stop::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 4px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 5px solid var(--stop);
+  box-shadow: 0 0 0 3px var(--card);
+}
+.stop > .mono { display: block; margin-bottom: 6px; }
+
+/* terminus marker for the last stop */
+.stop.terminus::before {
+  border-color: var(--ink);
+}
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line-gray);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+}
+.card + .card { margin-top: 16px; }
+
+.artifact-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.artifact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 98, 183, .12);
+}
+.artifact-card h3 { color: var(--route-dark); }
+.artifact-card .meta { color: var(--ink-soft); font-size: .95rem; }
+.artifact-card .cta {
+  font-family: "DM Mono", monospace;
+  font-size: .8rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--stop);
+}
+.artifact-card.pending {
+  border-style: dashed;
+  color: var(--ink-soft);
+  background: transparent;
+}
+
+/* ---------- chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.chips li {
+  background: var(--chip);
+  color: var(--route-dark);
+  font-family: "DM Mono", monospace;
+  font-size: .74rem;
+  letter-spacing: .05em;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+/* ---------- value proposition callout ---------- */
+.vp {
+  border-left: 8px solid var(--stop);
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  font-size: 1.12rem;
+}
+.vp p:last-child { margin-bottom: 0; }
+
+/* ---------- artifact page ---------- */
+.breadcrumb {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 22px 24px 0;
+}
+.breadcrumb a { text-decoration: none; }
+
+.artifact-hero {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 26px 24px 8px;
+}
+.artifact-hero .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  color: var(--ink-soft);
+  font-size: .95rem;
+  margin-top: 6px;
+}
+
+.figure {
+  max-width: var(--maxw);
+  margin: 26px auto 40px;
+  padding: 0 24px;
+}
+.figure .frame {
+  background: var(--card);
+  border: 1px solid var(--line-gray);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.figure figcaption {
+  margin-top: 10px;
+  font-size: .9rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.figure .dl {
+  text-align: center;
+  margin-top: 12px;
+}
+.figure .dl a {
+  font-family: "DM Mono", monospace;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.refs { font-size: .95rem; }
+.refs p { padding-left: 2em; text-indent: -2em; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line-gray);
+  background: var(--card);
+}
+.site-footer .inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 26px 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .route { padding-left: 34px; }
+  .route::before { left: 8px; width: 6px; }
+  .stop::before { left: -34px; width: 14px; height: 14px; border-width: 4px; }
+  .card, .vp { padding: 20px; }
+}
+
+/* ==========================================================
+   Artifact 3 additions — SVG diagram figure, term mapping
+   list, and the "where the analogy breaks" callout.
+   Uses the same tokens as everything above.
+   ========================================================== */
+
+/* SVG diagrams sit in the same .frame as raster figures, but
+   need horizontal scroll on narrow screens. */
+.figure .frame.svg-frame {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.figure .frame.svg-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 640px;
+}
+
+.svg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: "DM Mono", monospace;
+  font-size: .74rem;
+  letter-spacing: .05em;
+  color: var(--ink-soft);
+  justify-content: center;
+}
+.svg-legend li { display: flex; align-items: center; gap: 8px; }
+.svg-legend i { width: 20px; height: 4px; border-radius: 2px; flex: none; }
+
+/* term → component mapping */
+.mapping { list-style: none; margin: 0; padding: 0; }
+.mapping li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-gray);
+}
+.mapping li:first-child { padding-top: 0; }
+.mapping li:last-child { border-bottom: 0; padding-bottom: 0; }
+.mapping .term {
+  display: block;
+  margin-bottom: 3px;
+  font-family: "DM Mono", monospace;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  color: var(--route-dark);
+}
+
+/* limitation callout — mirrors .vp but in the station colour */
+.caveat {
+  border-left: 8px solid var(--stop);
+  background: #fdf3f4;
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-top: 20px;
+}
+.caveat > .mono { display: block; margin-bottom: 6px; color: var(--stop); }
+.caveat p:last-child { margin-bottom: 0; }
+
+/* diagram motion: a signal running out, a correction running back */
+.pulse-fwd { animation: runFwd 5.6s linear infinite; }
+.pulse-back { animation: runBack 5.6s linear infinite; }
+@keyframes runFwd {
+  0%        { transform: translateX(0); opacity: 0; }
+  5%        { opacity: 1; }
+  45%       { opacity: 1; }
+  50%, 100% { transform: translateX(850px); opacity: 0; }
+}
+@keyframes runBack {
+  0%, 50% { transform: translateX(0); opacity: 0; }
+  55%     { opacity: 1; }
+  95%     { opacity: 1; }
+  100%    { transform: translateX(-850px); opacity: 0; }
+}
+
+@media (max-width: 560px) {
+  .caveat { padding: 16px 18px; border-left-width: 6px; }
+}

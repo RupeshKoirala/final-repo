@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artifact 2: Welcome Buddy Chatbot — Rupesh Koirala</title>
+  <meta name="description" content="Artifact 2 of Rupesh Koirala's AI/ML professional portfolio: Welcome Buddy, a custom knowledge-grounded chatbot designed, built, and iteratively tested on Chatbase." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="../index.html"><span class="roundel" aria-hidden="true"></span>Rupesh Koirala</a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#value">Value Proposition</a>
+        <a href="../index.html#artifacts" aria-current="page">Artifacts</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">
+    <span class="mono"><a href="../index.html#artifacts">Artifacts</a> / Artifact 02</span>
+  </div>
+
+  <!-- ================= TITLE ================= -->
+  <section class="artifact-hero">
+    <h1>Welcome Buddy:<br />A Knowledge-Grounded AI Chatbot</h1>
+    <div class="meta-row">
+      <span><strong>Artifact 02</strong></span>
+      <span>AIML Program · AI Lab</span>
+      <span>Indiana Wesleyan University</span>
+      <span>July 2026</span>
+    </div>
+  </section>
+
+  <!-- The deliverable itself: the live bot -->
+  <figure class="figure">
+    <div class="frame">
+      <iframe
+        src="https://www.chatbase.co/chatbot-iframe/ylLM34UQmYODPV6kJdFSI"
+        title="Welcome Buddy — live chatbot built by Rupesh Koirala"
+        style="width:100%; height:620px; border:0; border-radius:8px;"
+        loading="lazy"></iframe>
+    </div>
+    <figcaption>
+      Figure 1. Welcome Buddy, live. This is the deployed bot itself, not a mockup —
+      type a question to try it.
+    </figcaption>
+    <p class="dl"><a href="https://www.chatbase.co/chatbot-iframe/ylLM34UQmYODPV6kJdFSI" target="_blank" rel="noopener">Open the live chatbot in a new tab ↗</a></p>
+  </figure>
+
+  <main class="route-wrap">
+    <div class="route">
+
+      <!-- ================= INTRODUCTION ================= -->
+      <section class="stop" aria-labelledby="intro-h">
+        <span class="mono">Introduction</span>
+        <h2 id="intro-h">Introduction</h2>
+        <div class="card">
+          <p>
+            My first artifact showed how I communicate AI's history; this one shows me building
+            with AI directly. <strong>Welcome Buddy</strong> is a custom conversational assistant
+            I designed and deployed on Chatbase: a chatbot grounded in a curated knowledge base,
+            governed by behavior rules I wrote, and hardened through deliberate adversarial
+            testing. Where a timeline demonstrates research and visualization skills, this
+            artifact demonstrates a different competency — designing, constraining, and
+            iterating on an applied AI product that real users can talk to.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= DESCRIPTION ================= -->
+      <section class="stop" aria-labelledby="desc-h">
+        <span class="mono">Description</span>
+        <h2 id="desc-h">Description</h2>
+        <div class="card">
+          <p>
+            Welcome Buddy is a welcome-and-orientation assistant: its job is to greet newcomers,
+            answer questions from its knowledge base in a friendly, consistent voice, and stay
+            inside the boundaries I defined for it. The deliverable embedded above is the live,
+            deployed bot — visitors to this page can test it themselves, which I consider part
+            of the artifact: a chatbot's quality can only really be judged by talking to it.
+          </p>
+          <p>
+            Under the hood, the bot pairs a large language model with retrieval over the
+            documents I supplied, plus a set of system instructions that define its persona,
+            scope, and refusal behavior — what it should answer, how it should sound, and what
+            it should decline.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= OBJECTIVE ================= -->
+      <section class="stop" aria-labelledby="obj-h">
+        <span class="mono">Objective</span>
+        <h2 id="obj-h">Objective</h2>
+        <div class="card">
+          <p>
+            I built this artifact in the AIML program's AI Lab to move from <em>using</em> AI
+            tools to <em>shaping</em> one. My goals were to (1) practice grounding a chatbot in
+            a specific knowledge base rather than letting it answer from general training data;
+            (2) learn prompt-level governance — writing rules that hold up when users probe the
+            bot's boundaries; and (3) treat the bot like a product: test it as a skeptical
+            stranger would, find where it breaks, and fix it.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= PROCESS ================= -->
+      <section class="stop" aria-labelledby="process-h">
+        <span class="mono">Process</span>
+        <h2 id="process-h">Process</h2>
+        <div class="card">
+          <p>
+            <strong>Scope and persona.</strong> I started by defining what Welcome Buddy is for,
+            who it serves, and the tone it should keep — decisions that became the foundation of
+            its system instructions.
+          </p>
+          <p>
+            <strong>Knowledge base.</strong> I assembled and uploaded the source material the
+            bot should treat as its ground truth, so answers come from curated content rather
+            than guesswork.
+          </p>
+          <p>
+            <strong>Behavior rules.</strong> I wrote explicit instructions covering the bot's
+            voice, the topics it owns, and how it should respond when asked things outside its
+            scope.
+          </p>
+          <p>
+            <strong>Adversarial testing and iteration.</strong> I then tried to break my own
+            bot: off-topic requests, attempts to pull it outside its rules, and questions
+            phrased to trigger overconfident answers. Where it failed, I revised the rules and
+            retested until the behavior held.
+          </p>
+          <p>
+            <strong>Deployment verification.</strong> Before submitting, I verified the shared
+            bot from a logged-out incognito session to confirm it behaves the same for the
+            public as it does for me, and reviewed the platform's privacy and terms provisions
+            that govern a deployed bot.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= TOOLS AND TECHNOLOGIES USED ================= -->
+      <section class="stop" aria-labelledby="tools-h">
+        <span class="mono">Tools and Technologies Used</span>
+        <h2 id="tools-h">Tools and Technologies Used</h2>
+        <div class="card">
+          <ul>
+            <li><strong>Chatbase</strong> — chatbot platform: knowledge-base ingestion, system instructions, model configuration, and web deployment</li>
+            <li><strong>Large language model</strong> — the underlying generative model configured through Chatbase</li>
+            <li><strong>Prompt engineering</strong> — persona, scope, and refusal rules written and iteratively refined</li>
+            <li><strong>Adversarial testing</strong> — manual red-team-style probing of boundaries, plus logged-out (incognito) deployment checks</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= VALUE PROPOSITION ================= -->
+      <section class="stop" aria-labelledby="vp-h">
+        <span class="mono">Value Proposition</span>
+        <h2 id="vp-h">Value Proposition</h2>
+        <div class="card">
+          <h3>Unique Value</h3>
+          <p>
+            This artifact is live and testable — anyone reading this page can interrogate the
+            work directly, which is a level of transparency most portfolio pieces can't offer.
+            It also demonstrates the full arc of applied AI product work in miniature: defining
+            scope, grounding a model in curated knowledge, writing governance rules, and
+            improving the system through deliberate attempts to break it.
+          </p>
+          <h3>Relevance</h3>
+          <p>
+            Organizations adopting AI almost always start with exactly this kind of system — an
+            assistant grounded in their own content, with guardrails. For engineering teams, my
+            approach here is the point: I don't just configure a bot and ship it; I test it the
+            way users will actually treat it, and I iterate on failures. That's the same
+            production discipline I bring from six years of engineering, applied to
+            conversational AI — and it's the value proposition of this whole portfolio in
+            working form.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= REFERENCES ================= -->
+      <section class="stop terminus" aria-labelledby="refs-h">
+        <span class="mono">References</span>
+        <h2 id="refs-h">References</h2>
+        <div class="card refs">
+          <p>Chatbase. (n.d.). <em>Chatbase documentation.</em> https://www.chatbase.co/docs</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 Rupesh Koirala · AIML Professional Portfolio</span>
+      <span><a href="../index.html#artifacts">← Back to all artifacts</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

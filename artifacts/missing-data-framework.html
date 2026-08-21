@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artifact 4: Diagnose Before You Impute — Rupesh Koirala</title>
+  <meta name="description" content="Artifact 4 of Rupesh Koirala's AI/ML professional portfolio: a reusable decision framework for handling missing data, distinguishing MCAR, MAR, and MNAR mechanisms before choosing a remedy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="../index.html"><span class="roundel" aria-hidden="true"></span>Rupesh Koirala</a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#value">Value Proposition</a>
+        <a href="../index.html#artifacts" aria-current="page">Artifacts</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">
+    <span class="mono"><a href="../index.html#artifacts">Artifacts</a> / Artifact 04</span>
+  </div>
+
+  <!-- ================= TITLE ================= -->
+  <section class="artifact-hero">
+    <h1>Diagnose Before You Impute:<br />A Missing-Data Decision Framework</h1>
+    <div class="meta-row">
+      <span><strong>Artifact 04</strong></span>
+      <span>AIML-500 · Data Challenge</span>
+      <span>Indiana Wesleyan University</span>
+      <span>August 2026</span>
+    </div>
+  </section>
+
+  <!-- The deliverable itself -->
+  <figure class="figure">
+    <div class="frame" style="background:#fff;padding:18px 10px;">
+      <svg viewBox="0 0 900 430" width="100%" role="img" aria-labelledby="svg-t svg-d">
+        <title id="svg-t">Missing-data decision route</title>
+        <desc id="svg-d">A branching route: data is missing, then ask why it is missing, then three branches for MCAR, MAR and MNAR, each with a different recommended remedy, all converging on recording a missingness indicator.</desc>
+        <style>
+          .lbl { font-family: 'Work Sans', sans-serif; font-size: 15px; fill: #17212c; }
+          .sub { font-family: 'Work Sans', sans-serif; font-size: 12.5px; fill: #4a5766; }
+          .tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .08em; fill: #0b4c8f; }
+          .box { fill: #ffffff; stroke: #d9e0e8; }
+          .line { stroke: #0f62b7; stroke-width: 6; fill: none; stroke-linecap: round; }
+          .dot { fill: #ffffff; stroke: #d7263d; stroke-width: 4.5; }
+          .term { fill: #ffffff; stroke: #17212c; stroke-width: 4.5; }
+        </style>
+
+        <path class="line" d="M 110 80 L 450 80" />
+        <path class="line" d="M 450 80 L 450 170" />
+        <path class="line" d="M 450 170 C 450 210, 170 210, 170 260" />
+        <path class="line" d="M 450 170 L 450 260" />
+        <path class="line" d="M 450 170 C 450 210, 730 210, 730 260" />
+        <path class="line" d="M 170 356 L 170 386 L 450 386" />
+        <path class="line" d="M 450 356 L 450 386" />
+        <path class="line" d="M 730 356 L 730 386 L 450 386" />
+
+        <circle class="dot" cx="110" cy="80" r="11" />
+        <text class="tag" x="70" y="46">START</text>
+        <text class="lbl" x="70" y="64" font-weight="600">Data is missing</text>
+
+        <circle class="dot" cx="450" cy="80" r="11" />
+        <rect class="box" x="330" y="100" width="240" height="52" rx="10" />
+        <text class="lbl" x="350" y="122" font-weight="600">Ask WHY it is missing</text>
+        <text class="sub" x="350" y="141">before touching a single row</text>
+
+        <circle class="dot" cx="170" cy="260" r="11" />
+        <text class="tag" x="95" y="242">MCAR</text>
+        <rect class="box" x="60" y="276" width="220" height="80" rx="10" />
+        <text class="lbl" x="76" y="300" font-weight="600">Completely at random</text>
+        <text class="sub" x="76" y="319">No pattern to the gaps.</text>
+        <text class="sub" x="76" y="336">Deletion or simple imputation</text>
+        <text class="sub" x="76" y="350">is defensible.</text>
+
+        <circle class="dot" cx="450" cy="260" r="11" />
+        <text class="tag" x="378" y="242">MAR</text>
+        <rect class="box" x="340" y="276" width="220" height="80" rx="10" />
+        <text class="lbl" x="356" y="300" font-weight="600">Related to observed data</text>
+        <text class="sub" x="356" y="319">e.g. gaps clustered in one class.</text>
+        <text class="sub" x="356" y="336">Impute using that group</text>
+        <text class="sub" x="356" y="350">structure, not a global mean.</text>
+
+        <circle class="dot" cx="730" cy="260" r="11" />
+        <text class="tag" x="652" y="242">MNAR</text>
+        <rect class="box" x="620" y="276" width="220" height="80" rx="10" />
+        <text class="lbl" x="636" y="300" font-weight="600">Related to the missing value</text>
+        <text class="sub" x="636" y="319">The absence carries meaning.</text>
+        <text class="sub" x="636" y="336">Imputing here manufactures</text>
+        <text class="sub" x="636" y="350">data. Model the mechanism.</text>
+
+        <circle class="term" cx="450" cy="386" r="11" />
+        <text class="tag" x="500" y="380">ALWAYS</text>
+        <text class="lbl" x="500" y="398" font-weight="600">Record a missingness indicator flag</text>
+      </svg>
+    </div>
+    <figcaption>
+      An original decision route, drawn in the same transit-map language as the rest of this
+      portfolio. The terminus is the step most teams skip: whatever you do to the value, keep a
+      record that it was absent.
+    </figcaption>
+  </figure>
+
+  <main class="route-wrap">
+    <div class="route">
+
+      <!-- ================= INTRODUCTION ================= -->
+      <section class="stop" aria-labelledby="intro-h">
+        <span class="mono">Introduction</span>
+        <h2 id="intro-h">Introduction</h2>
+        <div class="card">
+          <p>
+            Most conversations about machine learning start at the model. This artifact starts one
+            step earlier, at the place where more projects actually fail: the data. It comes out of
+            the Workshop 4 data challenge, in which I worked through scenarios involving missing
+            records, and it distills the reasoning into a decision route I can reuse.
+          </p>
+          <p style="margin-bottom:0">
+            The central claim is a small one that changes a lot of downstream behaviour:
+            <strong>missing data is a symptom, and you have to diagnose it before you treat it.</strong>
+            Reaching for an imputation function without first asking why the values are absent is
+            how a dataset gets quietly biased.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= DESCRIPTION ================= -->
+      <section class="stop" aria-labelledby="desc-h">
+        <span class="mono">Description</span>
+        <h2 id="desc-h">Description</h2>
+        <div class="card">
+          <p>
+            The artifact is the decision framework above: a branching route that moves from the
+            observation that data is missing, through a diagnosis of the missingness mechanism,
+            to a remedy appropriate to that mechanism &mdash; and then to a step that applies
+            regardless of which branch you took.
+          </p>
+          <p>
+            The three branches correspond to the standard taxonomy. <strong>MCAR</strong> (missing
+            completely at random) means the gaps have no relationship to anything, observed or
+            unobserved &mdash; a sensor dropped packets. <strong>MAR</strong> (missing at random)
+            means the gaps relate to something you <em>can</em> see, such as one classroom's
+            attendance being absent because that teacher never submitted the sheet.
+            <strong>MNAR</strong> (missing not at random) means the gaps relate to the missing
+            value itself &mdash; people with the lowest incomes decline to report income.
+          </p>
+          <p style="margin-bottom:0">
+            The distinction matters because the same remedy produces different damage in each
+            case. Mean imputation under MCAR loses a little variance. The same operation under
+            MNAR fabricates values that systematically misrepresent exactly the population you
+            were most likely to mistreat.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= OBJECTIVE ================= -->
+      <section class="stop" aria-labelledby="obj-h">
+        <span class="mono">Objective</span>
+        <h2 id="obj-h">Objective</h2>
+        <div class="card">
+          <ul>
+            <li>Convert a one-time course exercise into a reusable framework I can apply to real datasets.</li>
+            <li>Make the MCAR / MAR / MNAR distinction operational rather than definitional &mdash; each branch ends in a different action, not just a different label.</li>
+            <li>Argue for the missingness indicator as a default practice, since the fact that a value was absent is often itself predictive.</li>
+            <li>Present data-quality reasoning visually, so it reads as an engineering checklist rather than a statistics lecture.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= PROCESS ================= -->
+      <section class="stop" aria-labelledby="proc-h">
+        <span class="mono">Process</span>
+        <h2 id="proc-h">Process</h2>
+        <div class="card">
+          <h3>Working the scenarios</h3>
+          <p>
+            The Workshop 4 challenge presented data-quality scenarios through an interactive
+            platform. The one that reshaped my thinking involved attendance records missing for 15
+            of 100 students. My first instinct was the common one: fill the gaps with the class
+            average and move on.
+          </p>
+          <p>
+            That instinct is wrong as soon as you ask where the fifteen came from. If they are
+            scattered across the cohort, the average is a reasonable stand-in. If all fifteen come
+            from a single class, the average imports the behaviour of the other classes into a
+            group that may differ systematically &mdash; and the model then learns a pattern that
+            was never in the data.
+          </p>
+
+          <h3>From answer to framework</h3>
+          <p>
+            After the exercise I distilled the reasoning into the decision route above and drew it
+            as an original SVG using this portfolio's shared design tokens, so the coursework
+            became a checklist rather than a submission.
+          </p>
+          <p style="margin-bottom:0">
+            The terminus was a deliberate choice. Every branch converges on recording a missingness
+            indicator, because that is the step that survives being wrong about the diagnosis. If
+            I misjudge the mechanism, the flag still preserves the information that something was
+            absent &mdash; and in my experience with financial data, the absence of a field is
+            frequently more informative than any value that could have filled it.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= TOOLS AND TECHNOLOGIES USED ================= -->
+      <section class="stop" aria-labelledby="tools-h">
+        <span class="mono">Tools and Technologies Used</span>
+        <h2 id="tools-h">Tools and Technologies Used</h2>
+        <div class="card">
+          <ul>
+            <li><strong>SchoolAI</strong> &mdash; interactive platform hosting the Workshop 4 data challenge scenarios</li>
+            <li><strong>Missing-data theory</strong> &mdash; MCAR / MAR / MNAR mechanisms, imputation strategies, and indicator flags</li>
+            <li><strong>SVG</strong> &mdash; hand-authored vector diagram using the portfolio's shared design tokens and typography</li>
+            <li><strong>Claude (Anthropic)</strong> &mdash; study partner for the underlying concepts and assistant in assembling this page; the scenario reasoning submitted for the course exercise is my own</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= VALUE PROPOSITION ================= -->
+      <section class="stop" aria-labelledby="vp-h">
+        <span class="mono">Value Proposition</span>
+        <h2 id="vp-h">Value Proposition</h2>
+        <div class="card">
+          <h3>Unique Value</h3>
+          <p>
+            This artifact shows a competency the rest of my portfolio doesn't: disciplined
+            data-quality reasoning. It demonstrates that I diagnose before I fix &mdash; asking why
+            data is wrong instead of reflexively cleaning it &mdash; and that I convert lessons
+            into reusable, visual frameworks rather than leaving them buried in an assignment
+            submission.
+          </p>
+          <h3>Relevance</h3>
+          <p style="margin-bottom:0">
+            For engineering leaders adopting AI, most failed ML initiatives fail here &mdash; not
+            in the model, but in silently broken data. A team member who instinctively asks "why is
+            this missing?" before training, and who preserves missingness as signal rather than
+            papering over it, protects the organization from confidently wrong models. Paired with
+            my production engineering background, this is the data-diligence half of the value
+            proposition this portfolio makes.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= REFERENCES ================= -->
+      <section class="stop terminus" aria-labelledby="refs-h">
+        <span class="mono">References</span>
+        <h2 id="refs-h">References</h2>
+        <div class="card refs">
+          <p>Little, R. J. A., &amp; Rubin, D. B. (2019). <em>Statistical analysis with missing data</em> (3rd ed.). John Wiley &amp; Sons.</p>
+          <p>Rubin, D. B. (1976). Inference and missing data. <em>Biometrika, 63</em>(3), 581–592. https://doi.org/10.1093/biomet/63.3.581</p>
+          <p style="margin-bottom:0">van Buuren, S. (2018). <em>Flexible imputation of missing data</em> (2nd ed.). Chapman and Hall/CRC. https://stefvanbuuren.name/fimd/</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 Rupesh Koirala · AIML Professional Portfolio</span>
+      <span><a href="../index.html#artifacts">← Back to all artifacts</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
